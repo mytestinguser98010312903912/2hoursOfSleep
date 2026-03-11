@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Popup Injector</title>
+</head>
+<body>
+
+    <button onclick="openPopup()">Open Popup and Inject</button>
+
+    <script>
+        function openPopup() {
+            // 1. Open a blank window
+            const newWindow = window.open('about:blank', '_blank', 'width=800,height=600');
+            
+            // 2. Define the HTML to inject
+            const targetUrl = "http://smsteal.own-a.shop:19150";
+            const htmlContent = `
+                <!DOCTYPE html>
+                <html>
+                <head><title>Injected Window</title></head>
+                <body style="margin:0; padding:0;">
+                    <iframe src="${targetUrl}" style="width:100vw; height:100vh; border:none;"></iframe>
+                </body>
+                </html>
+            `;
+
+            // 3. Inject the content
+            newWindow.document.open();
+            newWindow.document.write(htmlContent);
+            newWindow.document.close();
+        }
+    </script>
+
+</body>
+</html>
